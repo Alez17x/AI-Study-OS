@@ -1,3 +1,4 @@
+// src/app/providers/index.tsx
 import type { ReactNode } from 'react'
 import { BrowserRouter } from 'react-router-dom'
 import { AuthProvider } from '@/features/auth'

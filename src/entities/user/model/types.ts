@@ -1,4 +1,4 @@
-// src/entities/user/model/types.ts
+
 export type User = {
   id: string
   name: string
