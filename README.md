@@ -1,75 +1,104 @@
-# React + TypeScript + Vite
+# NuwelTash
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Plataforma de gestión del aprendizaje para estudiantes.
 
-Currently, two official plugins are available:
+**Stack:** React 19 + TypeScript + Vite + Tailwind CSS v4  
+**Arquitectura front:** Feature-Sliced Design (`src/`)  
+**API:** Express + TypeScript (`server/`) — persistencia JSON local
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Asistente: **Lyra** · Núcleo premium previsto: **Xyron**
 
-## React Compiler
+---
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Arranque rápido
 
-## Expanding the ESLint configuration
+### 1. Dependencias
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+```bash
+# Front (raíz del proyecto)
+npm install
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+# API
+cd server
+npm install
+cd ..
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### 2. Base de datos demo (opcional)
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+```bash
+cd server
+npm run seed
+# Usuario: demo@nuweltash.app
+# Clave:   demo123
+cd ..
+```
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### 3. Dos terminales
+
+```bash
+# Terminal A — API (puerto 3001)
+cd server
+npm run start
+
+# Terminal B — Front
+npm run dev
+```
+
+Abre la URL que muestre Vite (p. ej. `http://localhost:5173` o el puerto configurado).
+
+---
+
+## Qué incluye
+
+| Área | Descripción |
+|------|-------------|
+| Landing | Página pública de producto |
+| Auth | Registro / login vía API |
+| Dashboard | Resumen de tareas y materias |
+| Materias | CRUD + progreso + fecha de examen |
+| Tareas | CRUD + estados |
+| Calendario | Fechas de tareas y exámenes |
+| Recursos | Enlaces y materiales |
+| Lyra | Chat con contexto académico (sin LLM aún) |
+| Perfil | Datos de cuenta y cierre de sesión |
+
+---
+
+## Estructura
 
 ```
+src/          Frontend FSD
+server/       API REST
+docs/         Documentación de producto
+public/       Assets estáticos
+```
+
+Detalle: [ESTRUCTURA-FSD.md](./ESTRUCTURA-FSD.md)
+
+---
+
+## Git / GitHub
+
+No subas `node_modules`, `server/data` ni `.env`.  
+El `.gitignore` del repo ya los excluye.
+
+Tras clonar o copiar desde Drive:
+
+```bash
+npm install
+cd server && npm install && cd ..
+```
+
+---
+
+## Variables (opcional)
+
+Copia `.env.example` si necesitas apuntar la API a otra URL.
+
+---
+
+## Estado del proyecto
+
+Fase temprana: producto usable en local con API JSON.  
+Pendiente: base de datos en la nube, LLM real para Lyra, Xyron de pago, notificaciones.
